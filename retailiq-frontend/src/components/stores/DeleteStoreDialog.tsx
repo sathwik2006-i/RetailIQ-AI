@@ -31,10 +31,13 @@ export default function DeleteStoreDialog({
 
     }
 
+    // Preserve narrowed type for TypeScript
+    const currentStore = store;
+
     async function handleDelete() {
 
         await deleteStore.mutateAsync(
-            store.id
+            currentStore.id
         );
 
         onClose();
@@ -56,10 +59,14 @@ export default function DeleteStoreDialog({
                 <p className="mt-4 text-slate-400">
 
                     Are you sure you want to delete
+
                     <span className="font-semibold text-white">
+
                         {" "}
-                        {store.name}
+                        {currentStore.name}
+
                     </span>
+
                     ?
 
                 </p>

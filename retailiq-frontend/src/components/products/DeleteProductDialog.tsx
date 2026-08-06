@@ -26,15 +26,18 @@ export default function DeleteProductDialog({
         return null;
     }
 
+    // Preserve the narrowed type for TypeScript
+    const currentProduct = product;
+
     async function handleDelete() {
 
         try {
 
             await deleteMutation.mutateAsync({
 
-                id: product.id,
+                id: currentProduct.id,
 
-                storeId: product.store_id,
+                storeId: currentProduct.store_id,
 
             });
 
@@ -83,7 +86,7 @@ export default function DeleteProductDialog({
                     <span className="font-semibold text-white">
 
                         {" "}
-                        {product.name}
+                        {currentProduct.name}
 
                     </span>
 

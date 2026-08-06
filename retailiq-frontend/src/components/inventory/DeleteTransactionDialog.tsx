@@ -38,10 +38,13 @@ export default function DeleteTransactionDialog({
 
     }
 
+    // TypeScript now knows this is never null
+    const currentTransaction = transaction;
+
     async function handleDelete() {
 
         await deleteTransaction.mutateAsync(
-            transaction.id
+            currentTransaction.id
         );
 
         onClose();

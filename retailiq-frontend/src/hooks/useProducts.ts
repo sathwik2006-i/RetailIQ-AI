@@ -19,7 +19,9 @@ import type {
 export function useProducts(
     storeId?: string
 ) {
+
     return useQuery({
+
         queryKey: [
             "products",
             storeId,
@@ -31,7 +33,9 @@ export function useProducts(
         enabled: !!storeId,
 
         staleTime: 1000 * 60 * 5,
+
     });
+
 }
 
 export function useCreateProduct() {
@@ -79,7 +83,6 @@ export function useUpdateProduct() {
             product,
         }: {
             id: string;
-
             product: Partial<ProductCreate>;
         }) =>
             updateProduct(
@@ -113,16 +116,14 @@ export function useDeleteProduct() {
 
     return useMutation({
 
-        mutationFn: ({
-            id,
-            storeId,
-        }: {
-            id: string;
-
-            storeId: string;
-        }) =>
+        mutationFn: (
+            variables: {
+                id: string;
+                storeId: string;
+            }
+        ) =>
             deleteProduct(
-                id
+                variables.id
             ),
 
         onSuccess: (

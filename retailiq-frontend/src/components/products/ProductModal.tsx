@@ -54,7 +54,7 @@ export default function ProductModal({ open, onClose, product }: Props) {
         reset,
         formState: { errors },
     } = useForm<FormValues>({
-        resolver:      zodResolver(schema),
+        resolver: zodResolver(schema) as any,
         defaultValues: DEFAULT_VALUES,
     });
 
@@ -79,7 +79,7 @@ export default function ProductModal({ open, onClose, product }: Props) {
         });
     }, [product?.id, reset]); // eslint-disable-line react-hooks/exhaustive-deps
 
-    async function onSubmit(values: FormValues) {
+    const onSubmit = async (values: FormValues) => {
         console.log("FORM SUBMITTED");
         console.log(values);
         if (!selectedStore) {
@@ -132,7 +132,7 @@ export default function ProductModal({ open, onClose, product }: Props) {
             //        Replace this with your toast / notification system as needed.
             console.error("Failed to save product:", error);
         }
-    }
+    };
 
     // FIX 6: Early-return after all hooks so hook call order is always stable.
     if (!open) return null;
