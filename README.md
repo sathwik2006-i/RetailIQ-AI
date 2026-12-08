@@ -2,53 +2,80 @@
 
 RetailIQ AI is a full-stack retail intelligence platform designed to help businesses manage product, sales, store, and financial data through a centralized dashboard. It combines structured business analytics with Google's Gemini LLM to generate AI-powered business insights and recommendations.
 
+## 💡 About the Project
+
+Retail businesses need to understand more than just individual sales or product records. They need a clear view of how their stores are performing, which products are contributing to results, and how financial activity affects the business. When this information is maintained in separate records or spreadsheets, it can take extra time to bring everything together and identify useful patterns.
+
+RetailIQ AI brings store, product, sales/transaction, and financial information into one platform. Its dashboard presents important business metrics, while **Regional Store Benchmarking** helps compare a store's performance with similar stores in its region. The AI Business Advisor uses Google's Gemini model to interpret the available structured business data and provide observations and recommendations.
+
+The main goal of the project is to make retail data easier to manage, understand, and use when making business decisions.
+
+## 🎯 Why Use RetailIQ AI?
+
+RetailIQ AI is intended to help retail teams move from managing separate records to understanding their overall business performance in one place.
+
+- **One place for business information:** Manage store details, product catalogues, sales/transaction records, and financial uploads through a centralized application.
+- **Understand performance:** Use dashboard metrics and charts to review sales trends, product performance, and financial information.
+- **Compare stores:** Use Regional Store Benchmarking to see how a store performs compared with similar stores in its region and identify areas that may need attention.
+- **Get AI-assisted insights:** Provide structured retail information to Gemini and receive business observations and recommendations in natural language.
+- **Support better decisions:** Bring operational and financial information together to make business reviews easier and help teams decide where to investigate or improve.
+
+### Who Can Benefit?
+
+The platform is designed for retail business owners, store managers, and teams that need a consolidated view of store and business performance.
+
+### What the AI Does — and Does Not Do
+
+RetailIQ AI uses Gemini to analyze structured information supplied by the application, such as product, sales, and financial data. It generates insights from that context; the current implementation does **not** use a Retrieval-Augmented Generation (RAG) pipeline, and it should not be described as an internet-search or document-retrieval system. The current inventory module also does not provide real-time warehouse stock tracking.
+
 ## 🚀 Features
 
 ### 🔐 Authentication
 
-* User registration and login
-* JWT-based authentication
-* Secure password hashing using BCrypt
-* Protected API endpoints
+- User registration and login
+- JWT-based authentication
+- Secure password hashing using BCrypt
+- Protected API endpoints
 
 ### 🏪 Store Management
 
-* Create stores
-* View stores
-* Update store information
-* Delete stores
+- Create stores
+- View stores
+- Update store information
+- Delete stores
 
 ### 📦 Product Catalog
 
-* Add products
-* Edit products
-* Delete products
-* Manage product details such as SKU, category, brand, pricing, barcode, and description
-* Store-specific product management
+- Add products
+- Edit products
+- Delete products
+- Manage product details such as SKU, category, brand, pricing, barcode, and description
+- Store-specific product management
 
 ### 📊 Sales & Transaction Management
 
-* Add and manage sales transactions
-* View sales records
-* Upload sales data through CSV files
-* Analyze sales performance
+- Add and manage sales transactions
+- View sales records
+- Upload sales data through CSV files
+- Analyze sales performance
 
 > **Note:** The current inventory module focuses on sales/transaction records and product catalog management. It does not perform real-time warehouse stock management.
 
 ### 💰 Financial Analytics
 
-* Upload financial CSV data
-* Analyze financial records
-* Track revenue and expenses
-* View financial performance through dashboards
+- Upload financial CSV data
+- Analyze financial records
+- Track revenue and expenses
+- View financial performance through dashboards
 
 ### 📈 Analytics Dashboard
 
-* Revenue metrics
-* Sales trends
-* Product performance
-* Financial metrics
-* Interactive charts and visualizations
+- Revenue metrics
+- Sales trends
+- Product performance
+- Financial metrics
+- Regional Store Benchmarking to compare similar stores in the same region
+- Interactive charts and visualizations
 
 ### 🤖 AI Business Advisor
 
@@ -56,17 +83,17 @@ RetailIQ AI integrates Google's Gemini Large Language Model to analyze structure
 
 The AI advisor can provide:
 
-* Business performance insights
-* Sales observations
-* Product-related recommendations
-* Financial observations
-* Actionable business suggestions
+- Business performance insights
+- Sales observations
+- Product-related recommendations
+- Financial observations
+- Actionable business suggestions
 
 ---
 
 # 🏗️ System Architecture
 
-```text
+```
                          USER
                            │
                            ▼
@@ -114,6 +141,7 @@ The AI advisor can provide:
                            │
                            ▼
                           UI
+
 ```
 
 ---
@@ -122,7 +150,7 @@ The AI advisor can provide:
 
 A typical request in RetailIQ AI follows this architecture:
 
-```text
+```
 React Component
       │
       ▼
@@ -169,6 +197,7 @@ React Query / React State
       │
       ▼
 UI Update
+
 ```
 
 This layered architecture keeps API handling, business logic, database operations, and frontend communication separated.
@@ -177,7 +206,7 @@ This layered architecture keeps API handling, business logic, database operation
 
 # 🔐 Authentication Workflow
 
-```text
+```
 User
  │
  ├── Register
@@ -219,19 +248,21 @@ Axios Authorization Header
         │
         ▼
 Protected FastAPI Endpoints
+
 ```
 
 The frontend sends the JWT as a Bearer token:
 
-```text
+```
 Authorization: Bearer <access_token>
+
 ```
 
 ---
 
 # 📦 Product Workflow
 
-```text
+```
 User
  │
  ▼
@@ -269,6 +300,7 @@ React Query
  │
  ▼
 Product List Updated
+
 ```
 
 The same layered flow is used for updating and deleting products.
@@ -277,7 +309,7 @@ The same layered flow is used for updating and deleting products.
 
 # 📊 Sales CSV Workflow
 
-```text
+```
 Sales CSV
     │
     ▼
@@ -309,13 +341,14 @@ Sales Records
     │
     ▼
 Analytics Dashboard
+
 ```
 
 ---
 
 # 💰 Financial CSV Workflow
 
-```text
+```
 Financial CSV
       │
       ▼
@@ -338,6 +371,7 @@ Financial Analytics
       │
       ▼
 Dashboard
+
 ```
 
 ---
@@ -346,7 +380,7 @@ Dashboard
 
 The AI component operates on structured retail information rather than a RAG/document-retrieval pipeline.
 
-```text
+```
                   PostgreSQL
                       │
           ┌───────────┼───────────┐
@@ -368,6 +402,7 @@ The AI component operates on structured retail information rather than a RAG/doc
                       │
                       ▼
                React Dashboard
+
 ```
 
 Gemini is used as the reasoning/generation layer. The application provides structured business information as context and asks the model to generate useful retail recommendations.
@@ -378,7 +413,7 @@ Gemini is used as the reasoning/generation layer. The application provides struc
 
 The basic AI flow is:
 
-```text
+```
 Structured Retail Data
         │
         ▼
@@ -395,6 +430,7 @@ Generated Analysis
         │
         ▼
 Business Recommendation
+
 ```
 
 RetailIQ AI therefore uses an **LLM-based AI approach**, rather than RAG.
@@ -407,19 +443,20 @@ PostgreSQL is used as the primary relational database.
 
 The application stores structured business information such as:
 
-```text
+```
 Users
 Stores
 Products
 Sales / Transactions
 Financial Records
+
 ```
 
 Relationships between entities are handled using primary keys and foreign keys.
 
 Conceptually:
 
-```text
+```
 User
  │
  │ owns
@@ -431,6 +468,7 @@ Store
  ├──────────────► Sales / Transactions
  │
  └──────────────► Financial Records
+
 ```
 
 The exact relationships depend on the implemented database models.
@@ -439,7 +477,7 @@ The exact relationships depend on the implemented database models.
 
 # 🧩 Why These Technologies?
 
-| Technology           | Purpose                              |
+| **Technology**       | **Purpose**                          |
 | -------------------- | ------------------------------------ |
 | **React**            | Builds the interactive frontend      |
 | **TypeScript**       | Provides static type checking        |
@@ -465,7 +503,7 @@ The exact relationships depend on the implemented database models.
 
 # 📂 Project Structure
 
-```text
+```
 RetailIQ-AI/
 │
 ├── frontend/
@@ -496,6 +534,7 @@ RetailIQ-AI/
 │
 ├── docker-compose.yml
 └── README.md
+
 ```
 
 ---
@@ -506,7 +545,7 @@ The backend exposes RESTful API endpoints through FastAPI routers.
 
 Typical operations include:
 
-```text
+```
 POST    /auth/register
 POST    /auth/login
 
@@ -528,6 +567,7 @@ POST    /sales/upload
 POST    /financial/upload
 
 GET     /analytics/...
+
 ```
 
 > Endpoint names may vary based on the final implementation.
@@ -538,7 +578,7 @@ GET     /analytics/...
 
 React Query is used to manage server-side data.
 
-```text
+```
 React Component
        │
        ▼
@@ -564,11 +604,12 @@ Component
        │
        ▼
 UI
+
 ```
 
 For example, after creating a product:
 
-```text
+```
 Create Product
       │
       ▼
@@ -588,6 +629,7 @@ Fetch Updated Products
       │
       ▼
 UI Updates
+
 ```
 
 ---
@@ -598,12 +640,13 @@ Docker is used for local development, particularly for running PostgreSQL and pg
 
 Conceptually:
 
-```text
+```
 Docker
  │
  ├── PostgreSQL Container
  │
  └── pgAdmin Container
+
 ```
 
 This allows the development database environment to be reproduced without requiring PostgreSQL to be installed directly on the host machine.
@@ -612,7 +655,7 @@ This allows the development database environment to be reproduced without requir
 
 # ☁️ Deployment Architecture
 
-```text
+```
                     GitHub
                       │
           ┌───────────┴───────────┐
@@ -629,6 +672,7 @@ This allows the development database environment to be reproduced without requir
                                         │
                                         ▼
                                   Gemini API
+
 ```
 
 The frontend communicates with the deployed FastAPI backend using the configured API base URL.
@@ -641,25 +685,25 @@ The frontend communicates with the deployed FastAPI backend using the configured
 
 Create and activate a Python virtual environment:
 
-```bash
+```
 python -m venv venv
 ```
 
 Windows:
 
-```bash
+```
 venv\Scripts\activate
 ```
 
 Install dependencies:
 
-```bash
+```
 pip install -r requirements.txt
 ```
 
 Run FastAPI:
 
-```bash
+```
 uvicorn app.main:app --reload
 ```
 
@@ -669,13 +713,13 @@ uvicorn app.main:app --reload
 
 Install dependencies:
 
-```bash
+```
 npm install
 ```
 
 Run development server:
 
-```bash
+```
 npm run dev
 ```
 
@@ -685,7 +729,7 @@ npm run dev
 
 ### Backend
 
-```env
+```
 DATABASE_URL=your_database_url
 SECRET_KEY=your_secret_key
 GEMINI_API_KEY=your_gemini_api_key
@@ -693,7 +737,7 @@ GEMINI_API_KEY=your_gemini_api_key
 
 ### Frontend
 
-```env
+```
 VITE_API_BASE_URL=your_backend_url
 ```
 
@@ -705,7 +749,7 @@ Never commit real credentials, API keys, database passwords, or secret keys to G
 
 The application can be tested locally by running:
 
-```text
+```
 Frontend
     │
     ▼
@@ -713,11 +757,12 @@ FastAPI
     │
     ▼
 Docker PostgreSQL
+
 ```
 
 The deployed configuration uses:
 
-```text
+```
 Vercel
     │
     ▼
@@ -725,6 +770,7 @@ Render FastAPI
     │
     ▼
 Render PostgreSQL
+
 ```
 
 ---
@@ -733,15 +779,15 @@ Render PostgreSQL
 
 Potential future improvements include:
 
-* Real-time inventory/stock management
-* Demand forecasting
-* Low-stock alerts
-* Sales forecasting
-* Customer analytics
-* Role-based access control
-* Automated business reports
-* Advanced AI forecasting
-* Multi-store comparative analytics
+- Real-time inventory/stock management
+- Demand forecasting
+- Low-stock alerts
+- Sales forecasting
+- Customer analytics
+- Role-based access control
+- Automated business reports
+- Advanced AI forecasting
+- Multi-store comparative analytics
 
 ---
 
@@ -749,16 +795,16 @@ Potential future improvements include:
 
 RetailIQ AI demonstrates practical experience with:
 
-* Full-stack application development
-* REST API design
-* Layered backend architecture
-* Relational database design
-* Authentication and authorization
-* CSV data processing
-* Interactive data visualization
-* LLM integration
-* Docker-based development
-* Cloud deployment
+- Full-stack application development
+- REST API design
+- Layered backend architecture
+- Relational database design
+- Authentication and authorization
+- CSV data processing
+- Interactive data visualization
+- LLM integration
+- Docker-based development
+- Cloud deployment
 
 ---
 
